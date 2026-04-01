@@ -1,88 +1,70 @@
-import Image from "next/image";
-import { ArrowRight, Play } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
-import { TrustBadges } from "@/components/ui/TrustBadges";
-import { siteConfig, trustIndicators } from "@/lib/constants";
+import { siteConfig } from "@/lib/constants";
 
 export function Hero() {
   return (
-    <section className="pt-32 pb-20 bg-gradient-to-br from-indigo-50 via-white to-purple-50">
-      <Container>
-        <div className="max-w-4xl mx-auto text-center">
-          {/* Badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-100 text-indigo-700 rounded-full text-sm font-medium mb-8">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-indigo-500"></span>
+    <section className="relative min-h-screen flex items-center pt-20 overflow-hidden">
+      {/* Subtle grid background */}
+      <div
+        className="absolute inset-0 opacity-[0.03]"
+        style={{
+          backgroundImage:
+            "linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)",
+          backgroundSize: "64px 64px",
+        }}
+      />
+
+      {/* Gradient orb */}
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-cyan-400/5 rounded-full blur-[120px]" />
+
+      <Container className="relative z-10">
+        <div className="max-w-4xl">
+          {/* Terminal-style badge */}
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 border border-zinc-800 rounded-md bg-zinc-900/50 mb-8">
+            <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
+            <span className="text-zinc-500 font-mono text-xs">
+              accepting partnerships for 2026
             </span>
-            Now in public beta — Join 5,000+ early adopters
           </div>
 
           {/* Headline */}
-          <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-gray-900 tracking-tight mb-6">
-            {siteConfig.tagline}
+          <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-zinc-100 tracking-tight mb-6 leading-[1.1]">
+            Fewer Clients.
+            <br />
+            <span className="text-cyan-400">More Profit.</span>
           </h1>
 
           {/* Subheadline */}
-          <p className="text-xl md:text-2xl text-gray-600 mb-10 max-w-2xl mx-auto">
-            {siteConfig.description}
+          <p className="text-lg md:text-xl text-zinc-400 mb-10 max-w-2xl leading-relaxed">
+            {siteConfig.subheadline}
           </p>
 
           {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Button size="lg" className="w-full sm:w-auto">
+          <div className="flex flex-col sm:flex-row items-start gap-4">
+            <Button size="lg">
               {siteConfig.cta.primary}
-              <ArrowRight size={20} className="ml-2" />
+              <ArrowRight size={18} className="ml-2" />
             </Button>
-            <Button variant="outline" size="lg" className="w-full sm:w-auto">
-              <Play size={20} className="mr-2" />
+            <Button variant="outline" size="lg">
               {siteConfig.cta.secondary}
             </Button>
           </div>
 
-          {/* Trust indicators */}
-          <div className="mt-10">
-            <TrustBadges items={trustIndicators} />
-          </div>
-        </div>
-
-        {/* Hero Image/Screenshot */}
-        <div className="mt-16 relative">
-          <div className="relative mx-auto max-w-5xl">
-            {/* Main browser mockup */}
-            <div className="relative">
-              {/* Soft shadow underneath */}
-              <div
-                className="absolute -inset-4 bg-gradient-to-b from-indigo-200/20 via-indigo-100/10 to-transparent rounded-3xl blur-2xl"
-                aria-hidden="true"
-              />
-
-              <div className="relative bg-gray-900 rounded-2xl shadow-xl overflow-hidden border border-gray-700/50">
-                {/* Browser Chrome */}
-                <div className="flex items-center gap-2 px-4 py-3 bg-gray-800 border-b border-gray-700">
-                  <div className="flex gap-2">
-                    <div className="w-3 h-3 rounded-full bg-red-500" />
-                    <div className="w-3 h-3 rounded-full bg-yellow-500" />
-                    <div className="w-3 h-3 rounded-full bg-green-500" />
-                  </div>
-                  <div className="flex-1 text-center">
-                    <div className="inline-block px-4 py-1 bg-gray-700 rounded text-xs text-gray-300">
-                      app.launchpad.com/dashboard
-                    </div>
-                  </div>
-                </div>
-                {/* Dashboard Screenshot */}
-                <div className="relative aspect-[16/9]">
-                  <Image
-                    src="/dashboard-placeholder.svg"
-                    alt="Product dashboard preview"
-                    fill
-                    className="object-cover"
-                    priority
-                  />
-                </div>
-              </div>
+          {/* Stats bar */}
+          <div className="mt-16 pt-8 border-t border-zinc-800 grid grid-cols-3 gap-8 max-w-lg">
+            <div>
+              <div className="text-2xl font-bold text-zinc-100 font-mono">10+</div>
+              <div className="text-sm text-zinc-500 mt-1">Years founding</div>
+            </div>
+            <div>
+              <div className="text-2xl font-bold text-zinc-100 font-mono">100%</div>
+              <div className="text-sm text-zinc-500 mt-1">Focus on craft</div>
+            </div>
+            <div>
+              <div className="text-2xl font-bold text-zinc-100 font-mono">0</div>
+              <div className="text-sm text-zinc-500 mt-1">Wasted cycles</div>
             </div>
           </div>
         </div>

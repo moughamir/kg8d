@@ -1,13 +1,10 @@
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/sections/Hero";
-import { LogoCloud } from "@/components/sections/LogoCloud";
-import { Features } from "@/components/sections/Features";
-import { HowItWorks } from "@/components/sections/HowItWorks";
-import { Testimonials } from "@/components/sections/Testimonials";
-import { Pricing } from "@/components/sections/Pricing";
-import { FAQ } from "@/components/sections/FAQ";
-import { CTA } from "@/components/sections/CTA";
+import { Philosophy } from "@/components/sections/Philosophy";
+import { TheStack } from "@/components/sections/TheStack";
+import { Services } from "@/components/sections/Services";
+import { ContactCTA } from "@/components/sections/ContactCTA";
 
 export default function Home() {
   return (
@@ -15,13 +12,10 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
-        <LogoCloud />
-        <Features />
-        <HowItWorks />
-        <Testimonials />
-        <Pricing />
-        <FAQ />
-        <CTA />
+        <Philosophy />
+        <TheStack />
+        <Services />
+        <ContactCTA />
       </main>
       <Footer />
     </>

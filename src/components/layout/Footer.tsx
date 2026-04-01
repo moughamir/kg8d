@@ -9,15 +9,15 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-gray-900 text-gray-300">
+    <footer className="border-t border-zinc-800/50 bg-zinc-950">
       <Container className="py-16">
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-8">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
           {/* Brand Column */}
           <div className="col-span-2 md:col-span-1">
             <div className="mb-4">
-              <Logo variant="light" />
+              <Logo />
             </div>
-            <p className="text-gray-400 text-sm mb-6">
+            <p className="text-zinc-500 text-sm mb-6 leading-relaxed">
               {siteConfig.description}
             </p>
             <div className="flex gap-4">
@@ -27,9 +27,9 @@ export function Footer() {
                   <Link
                     key={social.name}
                     href={social.href}
-                    className="text-gray-400 hover:text-white transition-colors"
+                    className="text-zinc-500 hover:text-zinc-100 transition-colors"
                   >
-                    <Icon size={20} />
+                    <Icon size={18} />
                   </Link>
                 );
               })}
@@ -37,17 +37,21 @@ export function Footer() {
           </div>
 
           {/* Link Columns */}
-          <FooterLinkColumn title="Product" links={footerLinks.product} />
+          <FooterLinkColumn title="Knowledge" links={footerLinks.knowledge} />
           <FooterLinkColumn title="Company" links={footerLinks.company} />
-          <FooterLinkColumn title="Resources" links={footerLinks.resources} />
-          <FooterLinkColumn title="Legal" links={footerLinks.legal} />
+          <FooterLinkColumn title="Contact" links={footerLinks.contact} />
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-12 pt-8 border-t border-gray-800">
-          <p className="text-gray-400 text-sm text-center">
-            © {currentYear} {siteConfig.name}. All rights reserved.
-          </p>
+        <div className="mt-12 pt-8 border-t border-zinc-800">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p className="text-zinc-600 text-xs font-mono">
+              © {currentYear} {siteConfig.name}. Engineered with precision.
+            </p>
+            <p className="text-zinc-700 text-xs font-mono">
+              built with next.js + tailwind css + bun
+            </p>
+          </div>
         </div>
       </Container>
     </footer>

@@ -1,32 +1,47 @@
 @import "tailwindcss";
 
-:root {
-  --font-inter: "Inter", system-ui, sans-serif;
+@theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+
+  --color-anaqio-cyan: #22d3ee;
+  --color-anaqio-cyan-dim: #0e7490;
+  --color-anaqio-bg: #09090b;
+  --color-anaqio-surface: #18181b;
+  --color-anaqio-border: #27272a;
+  --color-anaqio-muted: #71717a;
+  --color-anaqio-text: #e4e4e7;
+  --color-anaqio-heading: #fafafa;
 }
 
-body {
-  font-family: var(--font-inter);
-}
-
-/* Smooth scroll behavior */
 html {
   scroll-behavior: smooth;
 }
 
-/* Custom scrollbar */
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-anaqio-bg);
+  color: var(--color-anaqio-text);
+}
+
+::selection {
+  background-color: var(--color-anaqio-cyan);
+  color: var(--color-anaqio-bg);
+}
+
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: var(--color-anaqio-bg);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #c1c1c1;
-  border-radius: 4px;
+  background: var(--color-anaqio-border);
+  border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #a1a1a1;
+  background: var(--color-anaqio-muted);
 }

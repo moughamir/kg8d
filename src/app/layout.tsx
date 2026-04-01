@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
 const inter = Inter({
@@ -7,33 +7,37 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-mono",
+  subsets: ["latin"],
+});
+
 export const metadata: Metadata = {
-  title: "LaunchPad - Launch Your Startup in Days, Not Months",
+  title: "ANAQIO — Digital Precision. Intentional Transformation.",
   description:
-    "The all-in-one platform to launch, grow, and scale your startup faster than ever. Join 5,000+ founders building the future.",
+    "A boutique digital agency engineering sustainable, high-performance systems. Fewer clients, more profit. 10+ years of founding experience distilled into a new paradigm.",
   keywords: [
-    "startup",
-    "saas",
-    "launch",
-    "growth",
-    "platform",
-    "business",
-    "entrepreneurs",
+    "digital transformation",
+    "software engineering",
+    "legacy modernization",
+    "boutique agency",
+    "sustainable engineering",
+    "CTO as a service",
   ],
-  authors: [{ name: "LaunchPad" }],
+  authors: [{ name: "ANAQIO" }],
   openGraph: {
-    title: "LaunchPad - Launch Your Startup in Days, Not Months",
+    title: "ANAQIO — Digital Precision. Intentional Transformation.",
     description:
-      "The all-in-one platform to launch, grow, and scale your startup faster than ever.",
+      "A boutique digital agency engineering sustainable, high-performance systems.",
     type: "website",
     locale: "en_US",
-    siteName: "LaunchPad",
+    siteName: "ANAQIO",
   },
   twitter: {
     card: "summary_large_image",
-    title: "LaunchPad - Launch Your Startup in Days, Not Months",
+    title: "ANAQIO — Digital Precision. Intentional Transformation.",
     description:
-      "The all-in-one platform to launch, grow, and scale your startup faster than ever.",
+      "A boutique digital agency engineering sustainable, high-performance systems.",
   },
   robots: {
     index: true,
@@ -48,7 +52,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body className={`${inter.variable} font-sans antialiased`}>
+      <body
+        className={`${inter.variable} ${jetbrainsMono.variable} font-sans antialiased`}
+      >
         {children}
       </body>
     </html>

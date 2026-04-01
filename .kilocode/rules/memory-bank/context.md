@@ -1,93 +1,60 @@
-# Active Context: Startup Landing Page Template
+# Active Context: ANAQIO Landing Page
 
 ## Current State
 
-**Template Status**: ✅ Complete and production-ready
+**Status**: ✅ Customized and production-ready for ANAQIO
 
-The template is fully implemented with all core sections working. It's ready for AI-assisted customization.
+The template has been fully customized for ANAQIO, a boutique digital agency focused on sustainable, high-performance digital transformation.
 
 ## Recently Completed
 
-- [x] All 8 landing page sections implemented
-- [x] Header with mobile menu
-- [x] Footer with multi-column links
-- [x] Content centralized in constants.ts
-- [x] Responsive design for all breakpoints
-- [x] Icon mapping system for easy customization
+- [x] Full dark theme transformation (zinc/slate palette, cyan-400 accent)
+- [x] Hero section with Arch Linux/Hyprland aesthetic
+- [x] Philosophy section ("Small Batch" Agency + Green Engineering)
+- [x] Technical Stack section (ANAQIO Engine)
+- [x] Services section (Legacy Modernization, Full-Stack Ecosystems, CTO-as-a-Service)
+- [x] Contact CTA section
+- [x] Header with dark theme and monospaced logo
+- [x] Footer with knowledge/company/contact links
+- [x] JetBrains Mono font for monospaced elements
+- [x] Removed old template sections (LogoCloud, HowItWorks, Testimonials, Pricing, FAQ, CTA)
 
 ## Sections Implemented
 
 | Section      | File                                       | Status      |
 | ------------ | ------------------------------------------ | ----------- |
 | Hero         | `src/components/sections/Hero.tsx`         | ✅ Complete |
-| Logo Cloud   | `src/components/sections/LogoCloud.tsx`    | ✅ Complete |
-| Features     | `src/components/sections/Features.tsx`     | ✅ Complete |
-| How It Works | `src/components/sections/HowItWorks.tsx`   | ✅ Complete |
-| Testimonials | `src/components/sections/Testimonials.tsx` | ✅ Complete |
-| Pricing      | `src/components/sections/Pricing.tsx`      | ✅ Complete |
-| FAQ          | `src/components/sections/FAQ.tsx`          | ✅ Complete |
-| CTA          | `src/components/sections/CTA.tsx`          | ✅ Complete |
+| Philosophy   | `src/components/sections/Philosophy.tsx`   | ✅ Complete |
+| The Stack    | `src/components/sections/TheStack.tsx`     | ✅ Complete |
+| Services     | `src/components/sections/Services.tsx`     | ✅ Complete |
+| Contact CTA  | `src/components/sections/ContactCTA.tsx`   | ✅ Complete |
 | Header       | `src/components/layout/Header.tsx`         | ✅ Complete |
 | Footer       | `src/components/layout/Footer.tsx`         | ✅ Complete |
 
-## Current Focus
+## Design System
 
-The template is complete. The focus now is on:
+### Colors
+- Background: `zinc-950` (#09090b)
+- Surface: `zinc-900` (#18181b)
+- Border: `zinc-800` (#27272a)
+- Muted text: `zinc-500` (#71717a)
+- Body text: `zinc-400` (#a1a1aa)
+- Heading text: `zinc-100` (#f4f4f5)
+- Accent: `cyan-400` (#22d3ee)
 
-1. Helping users customize content for their specific product
-2. Adjusting colors/branding as needed
-3. Adding or removing sections based on user needs
+### Typography
+- Sans-serif: Inter (body copy)
+- Monospace: JetBrains Mono (technical details, labels, terminal elements)
 
-## Quick Customization Guide
+### Design Patterns
+- Terminal-style UI elements (green engineering block, experience log, status indicators)
+- Subtle grid background pattern in hero
+- Gradient orbs for depth
+- Monospaced section headers with `//` prefix
+- Arrow indicators for list items
 
-### To change site content:
+## Key Customization Points
 
-Edit `src/lib/constants.ts`:
-
-- `siteConfig` - Site name, tagline, CTAs
-- `features` - Feature cards
-- `testimonials` - Customer reviews
-- `pricing` - Pricing tiers
-- `faqs` - FAQ items
-
-### To change colors:
-
-The primary color is `indigo`. Search and replace in components:
-
-- `indigo-600` → your primary color
-- `indigo-500`, `indigo-700` → adjust shades
-- `purple-` → accent color adjustments
-
-### To add/remove sections:
-
-Edit `src/app/page.tsx`:
-
-```tsx
-<main>
-  <Hero />
-  <LogoCloud /> {/* Remove this line to hide */}
-  <Features />
-  {/* Add new sections here */}
-</main>
-```
-
-### To add new icons:
-
-1. Import in `src/lib/icons.ts`
-2. Add to `iconMap` object
-3. Reference by name in constants
-
-## Known Considerations
-
-- Hero image is a placeholder SVG → Replace with real product screenshot
-- Logo cloud uses text → Replace with actual company logos if available
-- Form submissions are non-functional → Need backend integration
-- Avatar images use initials → Replace with real photos if available
-
-## Pending Improvements (Optional)
-
-- [ ] Add dark mode support
-- [ ] Add Framer Motion animations
-- [ ] Add more section variants
-- [ ] Add form submission handling
-- [ ] Add real logo images
+- `src/lib/constants.ts` - All content (site config, navigation, philosophy, stack, services, footer links)
+- `src/app/globals.css` - Theme colors via CSS custom properties
+- `src/app/layout.tsx` - SEO metadata
